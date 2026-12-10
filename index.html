@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>厅内充值 · 横版演示 v16</title>
+<title>厅内充值 · 横版演示 v17</title>
 <style>
 :root{--f:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro","Helvetica Neue",Roboto,"Segoe UI","PingFang SC",Arial,sans-serif;--gold:#eac070;--red:#de4444}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -454,13 +454,91 @@ img{display:block}
 .tfab{position:absolute;right:16px;bottom:40px;z-index:3;width:48px;height:48px;border-radius:50%;background:#3a4250;box-shadow:0 6px 16px rgba(0,0,0,.25);display:grid;place-items:center;transition:opacity .2s,transform .2s}
 .tfab.off{opacity:0;transform:scale(.6);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}
 .tfab svg{width:22px;height:22px}
+/* ---------- v17（12/10）：照美术稿改成 560 宽的居中卡片（定夺稿第 1 件选 B，方案和演示跟着美术稿） ---------- */
+/* 面板：560 宽、水平居中、上下各留 24、四角圆角 16（原来 740 宽、贴底、占满高度、只有上面两个角圆）；尺寸量自美术稿 A1（845×390 画板上是 560×341） */
+.drawer{top:24px;bottom:24px;left:calc(50% - 280px);width:560px;border-radius:16px;transform:translateY(calc(100% + 32px))}
+.drawer.on{transform:none;box-shadow:0 8px 32px rgba(0,0,0,.45)}
+.hd{height:48px}
+.fm{padding:4px 16px 12px}
+.chips{gap:4px;margin:0 -16px;padding:0 16px;scroll-padding:0 16px}
+.chip{height:44px}
+.chips-sk .sk{width:108px;height:44px}
+#amtCard{background:none;padding:0}
+/* 快捷金额：一排、左右滑（美术稿露出 5 个半），每个 94×44、间距 6；电脑上同渠道一排可按住拖动、滚轮横滑 */
+.amts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;scroll-padding:0 16px;scroll-snap-type:x proximity;overscroll-behavior-x:contain;cursor:grab}
+.amts::-webkit-scrollbar{display:none}
+.amts.drag{cursor:grabbing;scroll-snap-type:none}
+.amt{flex:none;width:94px;height:44px;scroll-snap-align:start}
+.amts-sk{gap:6px;overflow:hidden}
+.fm.skel .amts-sk{display:flex}
+.amts-sk .sk{flex:none;width:94px}
+.inp{height:48px}
+/* 保障标识：三张 168×48 起、间距 12；Logo 在上、两行小字在下（同美术稿排法，文案同竖版） */
+.trust{gap:12px;padding:0}
+.tb{height:auto;min-height:48px;display:grid;grid-template-rows:20px auto;justify-items:center;align-items:center;row-gap:2px;padding:6px 4px}
+.tb p{font:500 10px/12px var(--f);text-align:center}
+/* 底栏：浅一档的底色、上面两角圆；协议行 11px 一行 */
+.ft{background:#383f4d;border-top:0;border-radius:16px 16px 0 0;padding:16px 13px 18px;gap:15px}
+.agree{align-items:center}
+.cb{padding-top:0}
+.agree p{font:400 11px/16px var(--f)}
+.agree u{line-height:16px}
+/* All Banks：5 列（格子 99×47、间距 8），Confirm 360 宽居中 */
+.bkg{grid-template-columns:repeat(5,1fr);gap:8px;padding:4px 16px}
+.bk{aspect-ratio:99/47}
+.bkf{padding:12px 16px 16px}
+.bkf .btn-red{width:360px;margin:0 auto}
+/* LoadCentral、Bayad Center 说明卡：单列，整张跟表单一起上下滑（屏幕窄了，不再分左右两栏）；LoadCentral 说明和 Physical Store 之间一条细线（同竖版） */
+.info{max-height:none}
+.info.on{display:block}
+.info .i-l,.info .i-r{width:auto}
+.info .i-r{overflow:visible}
+.info .dv{display:none}
+#lcCard .dv{display:block;width:auto;height:.5px;margin:16px 0 8px}
+#bayadCard .i-r{margin-top:16px}
+#bayadCard .blk p{max-width:none}
+/* 二维码付款页（QRPh、AUB、Hybrid）：左边只放 120 的二维码（不再垫卡片底图），右边放说明，仍是左边固定、右边滑 */
+.q-l,.q-l.aub,.q-l.hyb{width:144px;background:none;padding:0;justify-content:flex-start;align-items:flex-start}
+.q-l .qr-pw{white-space:nowrap}
+.q-l .qr-box{zoom:.6}
+/* 全屏 loading：卡片 372 宽 */
+.ld-c{width:372px;border-radius:16px}
+/* Pay&Go 现金码页：单列，自上而下现金码卡、明细卡、How To Cash In */
+.pg-top{flex-direction:column}
+.pg-h{width:auto}
+/* 防沉迷：弹窗 448 宽；Go to settings 放在按钮下面、居中、白字下划线（同美术稿） */
+#dAnti .dlg{width:448px}
+#dAnti .df{padding-bottom:12px}
+/* v17（自测时补，编排层 12/10 晚确认）：二维码付款页右栏变窄变矮后（206 高，原来 258），Hybrid 页的内容放不下：Open In GCash 按钮被挤扁成 22 高（原来 44），右栏又是上下居中、不能滑，多出来的部分上下各溢出一截。
+   改成右栏所有子元素都不参与压缩；右栏放不下时从顶部排起、可以上下滑（同 QRPh 的右栏，即说明里写的「左边固定、右边滑」），放得下时照旧上下居中 */
+#hybR>*{flex-shrink:0}
+#hybR{justify-content:safe center;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+#hybR::-webkit-scrollbar{display:none}
+/* v17（编排层 12/10 晚追加，照美术稿）：防沉迷 Notice 的插图 250×131 → 168×88（弹窗宽 448 不变，高从 301 变成 258，同美术稿） */
+#dAnti .sp-img{width:168px;height:88px}
+/* v17（编排层 12/10 晚追加）：Pay&Go 现金码页左右内边距 12 → 16（和面板其他内容区一致），现金码卡、明细卡宽 536 → 528 */
+.pgo{padding:0 16px 12px}
+/* v17（编排层 12/10 晚追加，照美术稿 E6）：置灰按钮（系统维护时的 Deposit）底色 #3A4250 → #2F3542、字 #8F98A6 → #666D7A；原来的底色和 v17 底栏的 #383F4D 几乎一样，看不出按钮 */
+.btn-red:disabled{background:#2f3542;color:#666d7a}
+/* v17（用户 12/10 定，跟美术稿）：渠道一排左右两边不加渐隐。fl、fr 两个类照旧随滑动切换（脚本里的 fade() 没删），只是不再带遮罩；滑动、吸附、首次横滑提示、把选中的卡滑进来都不变。二级渠道一排、快捷金额一排本来就没有渐隐 */
+.chips.fl,.chips.fr,.chips.fl.fr{-webkit-mask-image:none;mask-image:none}
+#dAnti .gs2{display:block;margin:0 auto 14px;font:400 14px/20px var(--f);color:#fff;text-decoration:underline;text-underline-offset:3px}
+/* 键盘弹起（建议做法）：屏幕够高（键盘上方至少 204）时面板从上边 24 一直到键盘上方，留着表头，保障标识不特意收起、放不下的部分露一截（同美术稿 E2）；
+   屏幕矮时同 v16：表头和保障标识也收起，只留金额输入框和「₱ 金额 + Deposit」一行。两种情况渠道、快捷金额和协议行都收起 */
+.drawer.kbm .fm{padding:12px 16px 0}
+.drawer.kbm .ft{background:#383f4d;padding:10px 13px 12px}
+#drawer.kbm.kbt{top:24px;bottom:170px}
+#drawer.kbm.kbt .hd{display:flex}
+#drawer.kbm.kbt .pane,#drawer.kbm.kbt .body{flex:1}
+#drawer.kbm.kbt .fm{padding-bottom:12px}
+#drawer.kbm.kbt .fm>.trust{display:grid}
 </style>
 </head>
 <body>
 <div class="top">
-  <h1>【充提】厅内充值改造 · 横版演示 v16</h1>
-  <span class="sub">成功页改单列、All Banks 去掉返回；点「模拟场景」切换</span>
-  <select class="ver" aria-label="对比旧版本" onchange="if(this.value)location.href=this.value"><option value="">对比旧版本</option><option value="v15/">v15 成功页左右两栏、All Banks 有返回</option><option value="v14/">v14 有确认框和 E-Voucher</option><option value="v13/">v13 凭证码在左、有 VIP 弹窗</option><option value="v12/">v12 有红字提示和 Rewards 行</option><option value="v11/">v11 没有二级渠道和各类弹窗</option><option value="v10/">v10 没有确认框</option><option value="v9/">v9 成功页金额在下</option><option value="v8/">v8 保障标识在底栏</option><option value="v7/">v7 交互对齐 Figma 方案</option><option value="v6/">v6 去 How To Deposit、渠道可滑</option><option value="v5/">v5 居中加宽</option><option value="v4/">v4 右侧窄抽屉 + 金额一排</option><option value="v3/">v3 底部居中两栏</option><option value="v2/">v2 右侧宽抽屉两栏</option><option value="v1/">v1 只换容器</option></select>
+  <h1>【充提】厅内充值改造 · 横版演示 v17</h1>
+  <span class="sub">面板照美术稿改成 560 宽的居中卡片；点「模拟场景」切换</span>
+  <select class="ver" aria-label="对比旧版本" onchange="if(this.value)location.href=this.value"><option value="">对比旧版本</option><option value="v16/">v16 面板 740 贴底、说明卡左右两栏</option><option value="v15/">v15 成功页左右两栏、All Banks 有返回</option><option value="v14/">v14 有确认框和 E-Voucher</option><option value="v13/">v13 凭证码在左、有 VIP 弹窗</option><option value="v12/">v12 有红字提示和 Rewards 行</option><option value="v11/">v11 没有二级渠道和各类弹窗</option><option value="v10/">v10 没有确认框</option><option value="v9/">v9 成功页金额在下</option><option value="v8/">v8 保障标识在底栏</option><option value="v7/">v7 交互对齐 Figma 方案</option><option value="v6/">v6 去 How To Deposit、渠道可滑</option><option value="v5/">v5 居中加宽</option><option value="v4/">v4 右侧窄抽屉 + 金额一排</option><option value="v3/">v3 底部居中两栏</option><option value="v2/">v2 右侧宽抽屉两栏</option><option value="v1/">v1 只换容器</option></select>
   <div class="ctl">
     <button id="simBtn" aria-expanded="false" aria-controls="simPanel" title="选择要模拟的情况">模拟场景 ▾<i id="simN"></i></button>
     <button class="pri" id="arrive" disabled>模拟到账（当前订单）</button>
@@ -557,9 +635,9 @@ img{display:block}
               </div>
               <!-- 保障标识：放在金额下方，横版排成一排三张小卡（图标 + 两行小字），每张对齐上面两个金额按钮 -->
               <div class="trust">
-                <div class="tb"><img src="assets/badge_philfirst.png" style="width:72px;height:20.7px" alt="PhilFirst"><p>Fund 100%<br>Protected</p></div>
-                <div class="tb"><img src="assets/badge_kantar.png" style="width:70px;height:13.82px" alt="KANTAR"><p>#1 for Fastest Cash In &amp;<br>Cash Out—Kantar, 2026</p></div>
-                <div class="tb"><img src="assets/badge_pagcor.png" style="width:24px;height:25px" alt="PAGCOR"><p>Safe, Licensed,<br>Regulated</p></div>
+                <div class="tb"><img src="assets/badge_philfirst.png" style="width:62px;height:17.8px" alt="PhilFirst"><p>Fund 100%<br>Protected</p></div>
+                <div class="tb"><img src="assets/badge_kantar.png" style="width:62px;height:12.24px" alt="KANTAR"><p>#1 for Fastest Cash In &amp;<br>Cash Out—Kantar, 2026</p></div>
+                <div class="tb"><img src="assets/badge_pagcor.png" style="width:19px;height:19.8px" alt="PAGCOR"><p>Safe, Licensed,<br>Regulated</p></div>
               </div>
             </div>
           </div>
@@ -568,7 +646,7 @@ img{display:block}
             <div class="agree" id="agree" data-act="agree"><span class="cb"><i><img src="assets/chip_check.svg" alt=""></i></span><p>I agree with the <u data-act="terms">Terms of Use</u> &amp; <u data-act="privacy">Privacy Policy</u>, and confirm that I am at least 21 years old.</p></div>
           </div>
         </section>
-        <!-- All Banks：竖版是底部抽屉（3 列），横版放进面板（6 列），点 Confirm 才生效。v16：它是一层选择弹窗，表头没有返回；右上 ✕ 只关闭这一层、回到充值表单（临时选中的不生效），充值面板保持打开 -->
+        <!-- All Banks：竖版是底部抽屉（3 列），横版放进面板（v17 起 5 列，原来 6 列），点 Confirm 才生效。v16：它是一层选择弹窗，表头没有返回；右上 ✕ 只关闭这一层、回到充值表单（临时选中的不生效），充值面板保持打开 -->
         <section class="pane banks" data-pane="banks">
           <div class="hd g3"><span></span><span class="ttl">All Banks</span><button class="ib" data-act="banks-x" aria-label="关闭"><img src="assets/close.svg" alt=""></button></div>
           <div class="body" id="bkBody"><div class="bkg" id="bkg"></div></div>
@@ -961,8 +1039,9 @@ img{display:block}
           <div class="dt">Notice</div>
           <button class="dx" data-act="anti-continue" aria-label="关闭"><img src="assets/tips_close.svg" alt=""></button>
           <div class="dr"><img class="sp-img" src="assets/v12/spokesperson.png" alt="">
-            <div class="dc"><p class="ph">（提醒文案由运营在 OMS 防沉迷配置里填写）</p><button class="gs" data-act="anti-settings">Go To Settings</button></div></div>
+            <div class="dc"><p class="ph">（提醒文案由运营在 OMS 防沉迷配置里填写）</p></div></div>
           <div class="df"><button class="b-out" data-act="anti-continue">Continue</button><button class="btn-red" data-act="anti-break">Take a Break</button></div>
+          <button class="gs2" data-act="anti-settings">Go to settings</button>
         </div>
       </div>
       <!-- eKYC：Account Security（弱、强两种只差在点 ✕ 的结果） -->
@@ -1062,6 +1141,23 @@ img{display:block}
   </div>
 </div>
 <div class="notes">
+  <h2>v17：照美术稿改面板尺寸和几处排法（12/10）</h2>
+  <ol>
+    <li><b>面板改成 560 宽的居中卡片</b>（原来 740 宽、贴底、占满高度）：上下各留 24、四角圆角 16，表头 48。面板里的尺寸照美术稿：渠道卡 108×44、间距 4；快捷金额 94×44、间距 6；金额输入框高 48；保障标识三张 168 宽、间距 12；底栏换成浅一档的底色、上面两角圆。演示的可视区是安卓 Chrome 横屏的 863×318，面板 270 高，首屏放得下渠道一排和快捷金额，金额输入框和保障标识往上滑才看到（美术稿是 390 高的画面，首屏连输入框也放得下）。</li>
+    <li><b>快捷金额一排、左右滑</b>（原来 6 个一排、超过 6 个换行）：首屏露出 5 个半，9 个档位时也是一排；电脑上可以按住拖动或用滚轮横滑。</li>
+    <li><b>协议行 11px，一行放下</b>（原来 13px）。</li>
+    <li><b>保障标识</b>改成 Logo 在上、两行小字在下（美术稿的排法），文案仍同竖版。</li>
+    <li><b>All Banks 排 5 列</b>（原来 6 列），Confirm 360 宽、居中。</li>
+    <li><b>LoadCentral、Bayad Center 说明卡改成单列</b>（原来左右两栏、左栏固定右栏滑）：整张跟表单一起上下滑，最下面是保障标识；LoadCentral 的说明和 Physical Store 之间有一条细线（同竖版）。</li>
+    <li><b>二维码付款页</b>（QRPh、AUB、Hybrid）左边只放 120 的二维码，不再垫卡片底图，右边放说明；仍是左边固定、右边滑。Hybrid 页内容比面板高，按钮保持 44 高、首屏完整露出，交易号要往下滑才看到。</li>
+    <li><b>Pay&amp;Go 现金码页改成单列</b>：自上而下是现金码卡、订单明细、How To Cash In。两张卡 528 宽，左右各留 16。</li>
+    <li><b>防沉迷 Notice</b>：弹窗 448 宽，插图 168×88（原来 250×131），Go to settings 放在按钮下面、居中、白字带下划线（美术稿的写法和位置；原来是 Go To Settings、金色，在右边正文下面）。</li>
+    <li><b>全屏 loading</b> 的卡片 372 宽（原来 292）。</li>
+    <li><b>键盘弹起</b>：保障标识不再特意收起。屏幕够高时（键盘上方至少 204，比如美术稿 E2 那种 390 高的画面），面板从上边 24 一直到键盘上方，表头留着，保障标识放不下的部分露一截；演示的可视区只有 318 高，放不下，仍只留金额输入框和「₱ 金额 + Deposit」一行。</li>
+    <li><b>系统维护时置灰的 Deposit</b>：底色和文字照美术稿（#2F3542、#666D7A），不再和底栏同色。</li>
+    <li><b>渠道一排两边不加渐隐</b>（美术稿没有），露出半张就是还能滑的提示。</li>
+  </ol>
+  <p class="dim">要看改之前的样子，在上面的「对比旧版本」里选 v16。</p>
   <h2>v16：在 v15 上改两处（11/25）</h2>
   <ol>
     <li><b>充值成功页改回竖版的单列</b>（原来左右两栏）：自上而下是打勾盾牌、Deposit Successful、金额、Back to GameZone 按钮、信息卡（Type、User account、Time）、牌照行，只把按钮提到了信息卡上面。金额和按钮在首屏，信息卡首屏露出第一行多一点，其余往下滑查看：手指、滚轮都能滑，不显示滚动条，滑动时外面的演示页不跟着动。Logo 放在页面左上角，跟着内容一起滚；背景不动。每次进成功页都从顶部开始。「确认中」那一页没改，Back to GameZone 的行为也没改。</li>
@@ -1091,21 +1187,21 @@ img{display:block}
     <li><b>去掉底部固定区的 Rewards 行</b>：「模拟场景」里的「有存款活动」一项也一起去掉。</li>
   </ol>
   <p class="dim">要看去掉之前的样子，在上面的「对比旧版本」里选 v12。</p>
-  <h2>v12：把线上竖版有、横版演示还缺的界面、弹窗和状态补齐（除了上面 v13、v14、v15、v16 改掉的，其余保留）</h2>
-  <p><b>怎么看</b>：点右上角「模拟场景」，勾选或选择一种情况，再照常点充值走一遍。「重置」会把页面和全部模拟项恢复到刚打开的样子。已定的排版没动：面板 740 居中、表头 44、渠道一排、6 个快捷金额一排、保障标识横排三张小卡、协议 Tips、协议页、QRPh 两栏、教程、成功页两栏（成功页在 v16 改成了单列）。</p>
+  <h2>v12：把线上竖版有、横版演示还缺的界面、弹窗和状态补齐（除了上面 v13、v14、v15、v16、v17 改掉的，其余保留）</h2>
+  <p><b>怎么看</b>：点右上角「模拟场景」，勾选或选择一种情况，再照常点充值走一遍。「重置」会把页面和全部模拟项恢复到刚打开的样子。已定的排版：面板 560 宽的居中卡片（v17 起，原来 740 贴底）、表头 48、渠道一排、快捷金额一排左右滑（v17 起）、保障标识横排三张小卡、协议 Tips、协议页、QRPh 两栏、教程、成功页单列（v16 起）。</p>
   <h2>v12 补了什么</h2>
   <ol>
-    <li><b>二级渠道一排</b>：选 Bankcard 出现 17 家银行，选 OTC 出现 Pay&amp;Go、LoadCentral、Bayad Center，选 Traxion 出现 14 个机构。4 个及以上时最左边有 All，点开 All Banks（竖版是底部抽屉、3 列，横版放进面板、6 列），点格子只是临时选中，点 Confirm 才生效（v16 起表头没有返回，右上 ✕ 只关闭 All Banks、回到充值表单）。这一排会把金额区往下挤：首屏只露出快捷金额的上半截，金额输入框要向下滑才看得到（照线上的堆叠顺序，没有另做排法）。</li>
-    <li><b>快捷金额</b>：默认选中的那一档左上角有角标，有充值记录标 RECENT，没有充值记录标 HOT；可以切成 9 个档位（每排 6 个，自动换成两排）；打开面板的头 0.4 秒是加载占位（金额 6 个灰块、渠道 1 张灰卡）。右上角的 +N 奖励角标按已定口径不显示。</li>
+    <li><b>二级渠道一排</b>：选 Bankcard 出现 17 家银行，选 OTC 出现 Pay&amp;Go、LoadCentral、Bayad Center，选 Traxion 出现 14 个机构。4 个及以上时最左边有 All，点开 All Banks（竖版是底部抽屉、3 列，横版放进面板、5 列），点格子只是临时选中，点 Confirm 才生效（v16 起表头没有返回，右上 ✕ 只关闭 All Banks、回到充值表单）。这一排会把金额区往下挤：快捷金额和金额输入框都在首屏外，要向下滑才看得到（照线上的堆叠顺序，没有另做排法）。</li>
+    <li><b>快捷金额</b>：默认选中的那一档左上角有角标，有充值记录标 RECENT，没有充值记录标 HOT；可以切成 9 个档位（v17 起也是一排、左右滑）；打开面板的头 0.4 秒是加载占位（金额 6 个灰块、渠道 1 张灰卡）。右上角的 +N 奖励角标按已定口径不显示。</li>
     <li><b>金额输入框</b>：清空后显示 Min 10 - Max 100,000，清空按钮消失，底部固定区整条隐藏；金额不到 10、超过 100,000、或 Pay&amp;Go 的金额不是 100 的倍数时，点到别处后自动改成合法金额（v13 起输入框下方不再显示红字提示）。</li>
     <li><b>渠道维护</b>：维护中的渠道卡变暗并写 Under Maintenance，点它不切换渠道，而是弹 Under Maintenance 弹窗；全部渠道维护时常驻一条提示 Under Maintenance. Please switch Payment Methods。</li>
-    <li><b>两种只有说明卡的渠道</b>：LoadCentral、Bayad Center 只有说明卡，没有金额区和 Deposit（v15 起说明卡都是左右两栏：左栏固定、右栏在卡片里上下滑）。E-Voucher 在 v15 去掉了。</li>
+    <li><b>两种只有说明卡的渠道</b>：LoadCentral、Bayad Center 只有说明卡，没有金额区和 Deposit（v17 起说明卡是单列，整张跟表单一起上下滑）。E-Voucher 在 v15 去掉了。</li>
     <li><b>底部固定区</b>：系统维护时 Deposit 置灰、点不了（v13 起没有 Rewards 行）。</li>
-    <li><b>键盘弹起</b>：面板缩到键盘上方，表头、渠道、快捷金额、保障标识和协议行暂时收起，只留金额输入框和「₱ 金额 + Deposit」一行。这是方案里的<b>建议做法，待开发确认</b>（线上现在没有针对键盘做任何处理）。</li>
+    <li><b>键盘弹起</b>：面板缩到键盘上方，渠道、快捷金额和协议行暂时收起，保障标识放得下就露出来（v17 起不再特意收起），屏幕矮时表头也收起；演示的可视区 318 高，只放得下金额输入框和「₱ 金额 + Deposit」一行。这是方案里的<b>建议做法，待开发确认</b>（线上现在没有针对键盘做任何处理）。</li>
     <li><b>点 Deposit 后的检查</b>，顺序同线上：防沉迷 Notice → eKYC（Account Security，或 7 天强制 KYC 的 Notice）→ 协议 Tips（协议没勾选时）→ 反洗钱 Account Security Alert，都通过后直接出全屏 loading 并建单（v15 起没有 Confirm Deposit 确认框）。防沉迷、eKYC、反洗钱、渠道维护这四个弹窗带插图，竖版是图在上、字在下，高度超过横屏可视区，横版改成左图右文。</li>
     <li><b>其他弹窗</b>：Pay&amp;Go 没绑手机号的 Mobile Number Required、系统维护公告、QRPh、Hybrid、Pay&amp;Go 建单返回网页地址时的 Pay Now 提示、接口限流的 Notice!。厅内充值不弹 VIP 奖励待领取弹窗（v14 起演示里去掉了）。</li>
     <li><b>全屏 loading</b>：点 Deposit 通过检查后，每一单都先出全屏 loading（Connecting to 渠道名...）。演示里停 0.8 秒就进下一步；建单超时会提示 Connection timeout, please try again（线上是 10 秒，演示缩短为 3 秒）。</li>
-    <li><b>内嵌付款页</b>：在 QRPh 二维码页之外，补了 AUB 二维码页、Hybrid 页和 Pay&amp;Go 现金码页（没有二维码：上面左边现金码、右边订单明细，下面是 How To Cash In 五步）。Pay&amp;Go 到账后过 3 秒才自动关闭面板（线上如此）。</li>
+    <li><b>内嵌付款页</b>：在 QRPh 二维码页之外，补了 AUB 二维码页、Hybrid 页和 Pay&amp;Go 现金码页（没有二维码，v17 起单列：现金码、订单明细、How To Cash In 五步）。Pay&amp;Go 到账后过 3 秒才自动关闭面板（线上如此）。</li>
     <li><b>付款结果页</b>：先显示 1 秒 Confirming your deposit...（只有 Logo、这一行字和牌照），再换成充值成功页。</li>
     <li><b>协议页</b>：右下角有一个圆形的「滑到底部」按钮，点了滑到正文底部，滑到底后消失（线上有，厅内协议页也显示）。</li>
     <li><b>一处改成和线上一致</b>：在第三方付款页点「不付款，直接切回游戏标签页」，面板保持原样，渠道和金额都在（以前的演示会把面板关掉）。</li>
@@ -1350,17 +1446,21 @@ img{display:block}
   }
   function centerSub(smooth){const el=subsBox.querySelector('.sch.on');if(!el||!subsBox.clientWidth)return; // 选中的子渠道滑到中间
     subsBox.scrollTo({left:Math.max(0,el.offsetLeft-(subsBox.clientWidth-el.offsetWidth)/2),behavior:smooth?'smooth':'auto'});}
-  function revealChip(smooth){const el=chips.querySelector('.chip.on');if(!el||!chips.clientWidth)return; // 选中的渠道卡没有完整露出来时，把它滑进来（左右各留 12）
-    const cr=chips.getBoundingClientRect(), er=el.getBoundingClientRect(), k=cr.width/chips.offsetWidth||1;
-    const l=(er.left-cr.left)/k+chips.scrollLeft, r=l+er.width/k, sl=chips.scrollLeft, w=chips.clientWidth;
+  // v17：原来的 revealChip 改成通用的 revealIn，渠道一排和快捷金额一排共用：选中的那一格没有完整露出来时，把它滑进来（左右各留 12），往左往右都行
+  function revealIn(row,el,smooth){if(!el||!row.clientWidth)return;
+    const cr=row.getBoundingClientRect(), er=el.getBoundingClientRect(), k=cr.width/row.offsetWidth||1;
+    const l=(er.left-cr.left)/k+row.scrollLeft, r=l+er.width/k, sl=row.scrollLeft, w=row.clientWidth;
     const x=l<sl+12?l-12:(r>sl+w-12?r+12-w:null);
-    if(x!=null)chips.scrollTo({left:Math.max(0,x),behavior:smooth?'smooth':'auto'});}
+    // v17：这两排都有吸附，滑的距离不到半格会被吸回原处（v17 首屏最右边的 GrabPay 只差 12 没露全，滑 24 被吸回 0，选中后右下角的对勾被面板边裁掉）。往右露时改成滑到下一个吸附位置（同手动滑一格）；往左露本来就落在吸附位置附近
+    const pl=parseFloat(getComputedStyle(row).scrollPaddingLeft)||0, y=x!=null&&x>sl?Math.min(row.scrollWidth-w,...[...row.children].map(c=>(c.getBoundingClientRect().left-cr.left)/k+sl-pl).filter(v=>v>=x-0.5)):x;
+    if(y!=null)row.scrollTo({left:Math.max(0,y),behavior:smooth?'smooth':'auto'});}
+  function revealChip(smooth){revealIn(chips,chips.querySelector('.chip.on'),smooth);} // 选中的渠道卡没有完整露出来时，把它滑进来
   function fab(){const need=tB.scrollHeight-tB.clientHeight>2, end=tB.scrollTop+tB.clientHeight>=tB.scrollHeight-2;$('#tFab').classList.toggle('off',!need||end);} // 「滑到底部」按钮：正文没滑到底时显示；滑到底、或正文不需要滑动时隐藏
 
   function render(){
     const kb=kbOn(), b=basic(), dr=$('#drawer');
     $('#mask').classList.toggle('on',S.open);
-    dr.classList.toggle('on',S.open);dr.classList.toggle('kbm',kb);$('#kb').classList.toggle('on',kb);
+    dr.classList.toggle('on',S.open);dr.classList.toggle('kbm',kb);dr.classList.toggle('kbt',kb&&dr.offsetParent&&dr.offsetParent.clientHeight-170-24>=180); /* v17：键盘上方够高时留表头和保障标识（同美术稿 E2） */$('#kb').classList.toggle('on',kb);
     $$('.pane').forEach(p=>p.classList.toggle('on',p.dataset.pane===S.pane));
     $$('.tt').forEach(t=>t.classList.toggle('on',t.dataset.act==='tab-'+(S.doc||'terms')));
     $$('.tdoc').forEach(d=>d.classList.toggle('on',d.dataset.doc===(S.doc||'terms')));
@@ -1429,7 +1529,7 @@ img{display:block}
         else{S.sub[S.ch]=i;afterPick();}}
       settle();centerSub(true);return;}
     const bk=t.closest('.bk'); if(bk){if(S.bk&&!subMaint(S.bk.ch))S.bk.i=+bk.dataset.i;render();return;} // All Banks 里点格子只是临时选中；维护中的点了没反应
-    const amt=t.closest('.amt'); if(amt){S.touched=true;setStr(amt.dataset.v);settle();return;}
+    const amt=t.closest('.amt'); if(amt){S.touched=true;setStr(amt.dataset.v);settle();revealIn($('#amts'),$('#amts .amt.on'),true);return;} // v17：点到只露一截的档位，选中的同时把它滑进来露全（同渠道一排）
     const el=t.closest('[data-act]'); if(!el)return;
     switch(el.dataset.act){
       case 'open': if(!S.open)openPanel();break; // 面板已经开着时入口被蒙层盖住，鼠标点不到；这里再挡一下键盘回车
@@ -1536,11 +1636,13 @@ img{display:block}
     window.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!moved&&Math.abs(dx)>4){moved=true;el.classList.add('drag');}if(moved)el.scrollLeft=drag.sl-dx/drag.k;});
     window.addEventListener('pointerup',()=>{if(!drag)return;drag=null;el.classList.remove('drag');});
     el.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;}},true);
-    el.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){el.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});}
+    el.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ // v17：这一排在这个方向还能滑时滚轮横滑；滑到头了、或者本来就放得下时不拦，让给表单上下滑（原来一律横滑，表单滑不动）
+      const max=el.scrollWidth-el.clientWidth, can=e.deltaY>0?el.scrollLeft<max-0.5:el.scrollLeft>0.5;
+      if(can){el.scrollLeft+=e.deltaY;e.preventDefault();}}},{passive:false});}
   const chips=$('#chips');
   const fade=()=>{const m=chips.scrollWidth-chips.clientWidth;chips.classList.toggle('fl',chips.scrollLeft>2);chips.classList.toggle('fr',chips.scrollLeft<m-2);};
   chips.addEventListener('scroll',fade,{passive:true});
-  hscroll(chips);hscroll(subsBox);
+  hscroll(chips);hscroll(subsBox);hscroll($('#amts')); // v17：快捷金额一排也能横滑
   let nudged=false, nudging=false, chipsVis=false; // 首次打开轻轻往左带一下再回来，提示可左右滑（排在骨架屏之后）
   function nudge(){if(nudged||!chips.clientWidth||chips.scrollLeft>2)return;nudged=nudging=true; // 渠道一排这时不在眼前（例如键盘弹起），就留到下次打开再提示
     setTimeout(()=>{chips.scrollTo({left:96,behavior:'smooth'});
@@ -1551,7 +1653,7 @@ img{display:block}
   //    右栏没滑到底时，表单整体锁住，手指或滚轮不管落在左栏、右栏还是渠道区，保障标识都滑不出来；
   //    右栏到底后再往上滑，表单才整体上移、露出保障标识；往回滑时先把表单滑回顶部，再滚右栏（表单没回到顶部时右栏锁住）。
   //    用的是浏览器自己的滚动（带惯性），这里只管两把锁和右栏底部那条渐隐。
-  const infoR=()=>{const r=isLC()?$('#lcR'):isBayad()?$('#byR'):null;return r&&r.clientHeight?r:null;}; // 当前显示着的说明卡右栏
+  const infoR=()=>null; // v17：说明卡改成单列，整张跟表单一起滑，不再有右栏和两把锁（下面的代码只负责把锁清掉）
   function syncInfo(){const r=infoR();
     $$('.i-r').forEach(x=>{if(x!==r)x.classList.remove('lock','more');});
     if(!r){fBody.classList.remove('lock');return;}
@@ -1574,7 +1676,7 @@ img{display:block}
   web.addEventListener('touchstart',e=>{const t=e.touches[0];tch=e.touches.length===1?{x:t.clientX,y:t.clientY,el:e.target,mode:''}:null;},{passive:true});
   web.addEventListener('touchmove',e=>{if(!tch||!guardOn())return;
     if(!tch.mode){const t=e.touches[0], dx=t.clientX-tch.x, dy=t.clientY-tch.y; // 第一下挪动时定：横着滑渠道一排、二级渠道一排交给浏览器；竖着滑要看下面有没有能往这个方向滚的区域
-      if(Math.abs(dx)>Math.abs(dy)&&tch.el.closest('.chips,.subs'))tch.mode='free';
+      if(Math.abs(dx)>Math.abs(dy)&&tch.el.closest('.chips,.subs,.amts'))tch.mode='free'; // v17：快捷金额一排也能横滑，横着滑一样交给浏览器（原来只列了渠道一排、二级渠道一排，手指略往下偏、表单又在顶部时横滑会被拦住）
       else tch.mode=(dy<0?pickY(tch.el,1):dy>0?pickY(tch.el,-1):pickY(tch.el,1)||pickY(tch.el,-1))?'free':'stop';}
     if(tch.mode==='stop'&&e.cancelable)e.preventDefault();},{passive:false});
   ['touchend','touchcancel'].forEach(n=>web.addEventListener(n,()=>{tch=null;},{passive:true}));
