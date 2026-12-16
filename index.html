@@ -462,7 +462,7 @@ img{display:block}
 #amtCard{background:none;padding:0}
 /* v18：快捷金额改成 3 列网格（见文末 v18 段），v17 这里「一排、左右滑」的 8 条样式（一排横滑、隐藏横向滚动条、按住拖动、每个 94×44 加吸附、加载占位一排）整段去掉，回到前面 v12 的网格写法再改列数 */
 .inp{height:48px}
-/* 保障标识：三张 168×48 起、间距 12；Logo 在上、两行小字在下（同美术稿排法，文案同竖版） */
+/* 保障标识：三张 168×48 起、间距 12；Logo 在上、两行小字在下（同美术稿排法，文案当时同竖版；12/16 起小字按美术稿改成一行、和竖版不同，见样式表末尾） */
 .trust{gap:12px;padding:0}
 .tb{height:auto;min-height:48px;display:grid;grid-template-rows:20px auto;justify-items:center;align-items:center;row-gap:2px;padding:6px 4px}
 .tb p{font:500 10px/12px var(--f);text-align:center}
@@ -551,7 +551,7 @@ img{display:block}
 /* 金额输入框：金额网格下面 8，536×40 */
 .inw{margin-top:8px}
 .inp{height:40px}
-/* 保障标识：输入框（或说明卡）下面 10，三张一排，Logo 在上、两行小字在下（同 v17）；间距 6，和金额网格的三列对齐。首屏只露一截 */
+/* 保障标识：输入框（或说明卡）下面 10，三张一排，Logo 在上、小字在下（同 v17；12/16 起小字一行，见样式表末尾）；间距 6，和金额网格的三列对齐。首屏只露一截 */
 .trust{margin-top:10px;gap:6px}
 /* LoadCentral、Bayad Center 说明卡：在二级渠道一排下面 10，单列（同 v17），宽 536 */
 .info.on{margin-top:10px}
@@ -583,6 +583,9 @@ img{display:block}
 /* 窄屏演示（编排层 12/14 追加）：网址后面加 ?w=667 这类参数时，网页可视区按这个宽度画（高度沿用安卓横屏的 318.18），只显示网页可视区、不画安卓手机外壳，游戏大厅底图照原比例从左上角铺 */
 .device.nar{background:none;box-shadow:none;border-radius:0}
 .device.nar .web{background:#0b0d12 url(assets/lobby.jpg) -50.76px -117.42px/969.7px 435.61px no-repeat}
+/* 12/16 保障标识小字按美术稿改成一行（和竖版不同）：PhilFirst 那张 Funds Protected、KANTAR 那张 Fast Transactions、PAGCOR 那张 Trusted Platform。
+   卡片尺寸、间距、图标都不动；小字仍占原来两行的位置（24 高），这一行在里面上下居中，字号字重照旧（500 10px/12px），不折行 */
+.tb p{height:24px;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -685,11 +688,11 @@ img{display:block}
                   <div class="inp"><img src="assets/icon_peso.svg" alt=""><input id="amtIn" inputmode="decimal" autocomplete="off" value="100" placeholder="Min 10 - Max 100,000" aria-label="Deposit amount"><button class="clr" id="clr" data-act="clear" aria-label="清空"><img src="assets/icon_clear.svg" alt=""></button></div>
                 </div>
               </div>
-              <!-- 保障标识：放在金额输入框下方，排成一排三张小卡（Logo 在上、两行小字在下）；v18 起和上面金额网格的三列对齐 -->
+              <!-- 保障标识：放在金额输入框下方，排成一排三张小卡（Logo 在上、小字在下）；v18 起和上面金额网格的三列对齐；12/16 起小字按美术稿改成一行（和竖版不同），在原来两行的位置上下居中 -->
               <div class="trust">
-                <div class="tb"><img src="assets/badge_philfirst.png" style="width:62px;height:17.8px" alt="PhilFirst"><p>Fund 100%<br>Protected</p></div>
-                <div class="tb"><img src="assets/badge_kantar.png" style="width:62px;height:12.24px" alt="KANTAR"><p>#1 for Fastest Cash In &amp;<br>Cash Out—Kantar, 2026</p></div>
-                <div class="tb"><img src="assets/badge_pagcor.png" style="width:19px;height:19.8px" alt="PAGCOR"><p>Safe, Licensed,<br>Regulated</p></div>
+                <div class="tb"><img src="assets/badge_philfirst.png" style="width:62px;height:17.8px" alt="PhilFirst"><p>Funds Protected</p></div>
+                <div class="tb"><img src="assets/badge_kantar.png" style="width:62px;height:12.24px" alt="KANTAR"><p>Fast Transactions</p></div>
+                <div class="tb"><img src="assets/badge_pagcor.png" style="width:19px;height:19.8px" alt="PAGCOR"><p>Trusted Platform</p></div>
               </div>
               </div>
             </div>
@@ -1207,7 +1210,8 @@ img{display:block}
     <li><b>键盘弹起</b>：同 v17，只留金额输入框和「₱ 金额 + Deposit」一行，面板宽 720、高 118（输入框跟着变成 40 高）。</li>
     <li><b>G2 Hybrid 页首屏整行露出交易号</b>（编排层 12/14 追加）：Open In GCash 按钮上下两个间距从 10 压到 6，交易号整行在右栏首屏内，离右栏底边 0.9、离面板底边 12.9；按钮高度、字号不变，右栏从顶部排，Logo 照旧和二维码顶端对齐。</li>
     <li><b>窄屏</b>（编排层 12/14 追加）：可视区宽不足 744（720 加左右各 12）时，面板收窄到可视区宽减去左右各 12，例如 iPhone SE 横屏 667 宽时面板 643。左栏 160 不变，右栏和快捷金额 3 列跟着变窄；底栏仍是左右两列，协议行放不下时折成两行。演示在网址后面加 ?w=667 看（只显示网页可视区，宽 667、高照旧 318）。</li>
-    <li>只改排法：玩家界面的英文、协议默认勾选、RECENT/HOT 角标、各弹窗和 Toast、充值流程和规则都没变。</li>
+    <li>只改排法：玩家界面的英文（下一条 12/16 改的保障标识小字除外）、协议默认勾选、RECENT/HOT 角标、各弹窗和 Toast、充值流程和规则都没变。</li>
+    <li>12/16：<b>保障标识小字</b>按美术稿改成 Funds Protected、Fast Transactions、Trusted Platform（和竖版不同）。</li>
   </ol>
   <p class="dim">要看改之前的样子，在上面的「对比旧版本」里选 v17。</p>
   <h2>v17：照美术稿改面板尺寸和几处排法（12/10）</h2>
@@ -1215,7 +1219,7 @@ img{display:block}
     <li><b>面板改成 560 宽的居中卡片</b>（原来 740 宽、贴底、占满高度）：上下各留 24、四角圆角 16，表头 48。面板里的尺寸照美术稿：渠道卡 108×44、间距 4；快捷金额 94×44、间距 6；金额输入框高 48；保障标识三张 168 宽、间距 12；底栏换成浅一档的底色、上面两角圆。演示的可视区是安卓 Chrome 横屏的 863×318，面板 270 高，首屏放得下渠道一排和快捷金额，金额输入框和保障标识往上滑才看到（美术稿是 390 高的画面，首屏连输入框也放得下）。</li>
     <li><b>快捷金额一排、左右滑</b>（原来 6 个一排、超过 6 个换行）：首屏露出 5 个半，9 个档位时也是一排；电脑上可以按住拖动或用滚轮横滑。</li>
     <li><b>协议行 11px，一行放下</b>（原来 13px）。</li>
-    <li><b>保障标识</b>改成 Logo 在上、两行小字在下（美术稿的排法），文案仍同竖版。</li>
+    <li><b>保障标识</b>改成 Logo 在上、两行小字在下（美术稿的排法），文案仍同竖版（12/16 起小字按美术稿改成 Funds Protected、Fast Transactions、Trusted Platform，和竖版不同，排成一行，见 v18 那段）。</li>
     <li><b>All Banks 排 5 列</b>（原来 6 列），Confirm 360 宽、居中。</li>
     <li><b>LoadCentral、Bayad Center 说明卡改成单列</b>（原来左右两栏、左栏固定右栏滑）：整张跟表单一起上下滑，最下面是保障标识；LoadCentral 的说明和 Physical Store 之间有一条细线（同竖版）。</li>
     <li><b>二维码付款页</b>（QRPh、AUB、Hybrid）左边只放 120 的二维码，不再垫卡片底图，右边放说明；仍是左边固定、右边滑。Hybrid 页内容比面板高，按钮保持 44 高、首屏完整露出，交易号要往下滑才看到。</li>
@@ -1307,7 +1311,7 @@ img{display:block}
     <li><b>OTC 下面的子渠道</b>：Pay&amp;Go、LoadCentral、Bayad Center 三个是照 UAT 截图放的，生产环境开了哪几个待确认。</li>
     <li>InstaPay、DPAY、GameZone In-Store 在演示里按「新开标签页付款」示意，线上实际怎么付款要以生产的渠道清单为准。</li>
   </ol>
-  <p class="dim">演示说明：底图是安卓 Chrome 横屏真机截图，网页可视区约 863×318；手机上请横屏看（会裁掉手机外壳，只显示网页可视区）。文案以竖版 UI 稿为准，所以协议行是 I agree with the Terms of Use &amp; Privacy Policy…、成功页时间是 12 小时制。规则以 Figma 方案页为准。</p>
+  <p class="dim">演示说明：底图是安卓 Chrome 横屏真机截图，网页可视区约 863×318；手机上请横屏看（会裁掉手机外壳，只显示网页可视区）。文案以竖版 UI 稿为准（保障标识小字除外：12/16 起按美术稿改成 Funds Protected、Fast Transactions、Trusted Platform，和竖版不同），所以协议行是 I agree with the Terms of Use &amp; Privacy Policy…、成功页时间是 12 小时制。规则以 Figma 方案页为准。</p>
 </div>
 <script>
 (function(){
